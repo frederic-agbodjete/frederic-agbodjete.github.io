@@ -2,13 +2,13 @@
 // remplir les formulaires, puis remplacer ce fichier par celui exporté.
 window.PROFIL = {
   "identite": {
-    "nom": "Fréderic Agbodjete",
-    "titre": "Data Analyst · Power BI",
-    "accroche": "Je transforme des données brutes en tableaux de bord qui aident à décider.",
-    "apropos": "",
-    "localisation": "",
-    "disponibilite": "Disponible pour un poste de Data Analyst ou de Consultant BI",
-    "photo": "",
+    "nom": "Frédéric Agbodjete",
+    "titre": "Data Analyst · Consultant Data",
+    "accroche": "Data Analyst certifié Power BI, 4 ans d'expérience : de l'extraction des données jusqu'aux tableaux de bord qui aident les équipes métiers à décider.",
+    "apropos": "Je maîtrise l'ensemble du cycle de vie de la donnée : extraction et transformation (SQL, Python, Dataiku, Power Query, Azure Data Factory), modélisation, visualisation avec Power BI et automatisation (Power Automate, Microsoft Fabric, Databricks).\n\nJ'accompagne les équipes métiers dans l'identification de leurs besoins (AMO) et la mise en place de solutions décisionnelles adaptées, de la définition des KPI à la recette fonctionnelle et à la formation des utilisateurs.\n\nJ'ai travaillé dans l'industrie agroalimentaire (Roquette Frères), la logistique (GEODIS) et la banque (Coris Bank International).",
+    "localisation": "Île-de-France · mobile partout en France",
+    "disponibilite": "Ouvert à un CDI ou à un CDD aboutissant à un CDI",
+    "photo": "img/photo.webp",
     "cv": ""
   },
   "liens": {
@@ -18,9 +18,10 @@ window.PROFIL = {
     "telephone": ""
   },
   "competences": [
-    { "groupe": "Business Intelligence", "items": ["Power BI", "DAX", "Power Query (M)", "Modélisation en étoile", "Data storytelling"] },
-    { "groupe": "Programmation et outils", "items": ["Python", "Git", "JSON", "PBIP / TMDL / PBIR"] },
-    { "groupe": "Analyse métier", "items": ["People Analytics", "KPI RH", "Analyse du turnover", "Simulation what-if"] }
+    { "groupe": "Business Intelligence", "items": ["Power BI (Power Query, DAX, Service)", "Modélisation de données", "Excel avancé (VBA, TCD, Power Query)", "Data storytelling"] },
+    { "groupe": "Données et cloud", "items": ["SQL", "Python (pandas, automatisation)", "Azure (SQL DB, Data Factory)", "Microsoft Fabric", "Databricks", "Dataiku"] },
+    { "groupe": "Automatisation", "items": ["Power Automate", "Logic Apps", "n8n"] },
+    { "groupe": "Gestion de projet", "items": ["AMO et recueil des besoins", "Définition de KPI", "Recette fonctionnelle", "Data management", "Formation des utilisateurs"] }
   ],
   "projets": [
     {
@@ -51,10 +52,118 @@ window.PROFIL = {
         "projets/novarh/img/3_prediction.webp",
         "projets/novarh/img/4_talents.webp"
       ]
+    },
+    {
+      "id": "supply-chain-geodis",
+      "titre": "Dashboards Supply Chain Power BI",
+      "resume": "Trois tableaux de bord en temps réel pour suivre les ventes, le transport et les KPI logistiques.",
+      "categorie": "Power BI",
+      "tags": ["Power BI", "Power Query", "DAX", "Power Automate", "SQL"],
+      "date": "2025",
+      "image": "", "page": "", "code": "", "demo": "", "vedette": false,
+      "chiffres": [{ "v": "3", "l": "tableaux de bord temps réel" }],
+      "description": "Réalisé chez GEODIS (Upply) : conception et industrialisation de tableaux de bord de suivi de la performance logistique.",
+      "points": [], "galerie": []
+    },
+    {
+      "id": "fabric-adf",
+      "titre": "Exploration Microsoft Fabric & Azure Data Factory",
+      "resume": "Ingestion, transformation et restitution de données avec Microsoft Fabric et Azure Data Factory.",
+      "categorie": "Cloud & ETL",
+      "tags": ["Microsoft Fabric", "Azure Data Factory", "Azure SQL DB"],
+      "date": "",
+      "image": "", "page": "", "code": "", "demo": "", "vedette": false,
+      "chiffres": [], "description": "", "points": [], "galerie": []
+    },
+    {
+      "id": "databricks-automatisation",
+      "titre": "Databricks et automatisation",
+      "resume": "Pratique de Databricks (notebooks, SQL warehouse) et automatisation avec Power Automate et Logic Apps.",
+      "categorie": "Cloud & ETL",
+      "tags": ["Databricks", "SQL", "Power Automate", "Logic Apps"],
+      "date": "",
+      "image": "", "page": "", "code": "", "demo": "", "vedette": false,
+      "chiffres": [], "description": "", "points": [], "galerie": []
+    },
+    {
+      "id": "etl-n8n-supabase",
+      "titre": "Pipeline ETL n8n + Supabase",
+      "resume": "Automatisation des flux financiers et du reporting multi-sources.",
+      "categorie": "Automatisation",
+      "tags": ["n8n", "Supabase", "ETL"],
+      "date": "",
+      "image": "", "page": "", "code": "", "demo": "", "vedette": false,
+      "chiffres": [], "description": "", "points": [], "galerie": []
+    },
+    {
+      "id": "analyse-fiscale",
+      "titre": "Analyse fiscale BigQuery / Dataiku",
+      "resume": "Fiabilisation de 5 000 flux fiscaux avec un taux de conformité de 99 %.",
+      "categorie": "Analyse de données",
+      "tags": ["BigQuery", "Dataiku", "SQL"],
+      "date": "2023",
+      "image": "", "page": "", "code": "", "demo": "", "vedette": false,
+      "chiffres": [{ "v": "5 000", "l": "flux fiabilisés" }, { "v": "99 %", "l": "conformité" }],
+      "description": "Projet réalisé pour le Trésor Public en 2023.",
+      "points": [], "galerie": []
     }
   ],
-  "experiences": [],
-  "formations": [],
-  "certifications": [],
-  "langues": []
+  "experiences": [
+    {
+      "poste": "Data Analyst (CDD) – BI & Reporting",
+      "structure": "Roquette Frères",
+      "lieu": "France",
+      "debut": "nov. 2025",
+      "fin": "oct. 2026",
+      "description": "Leader mondial des ingrédients d'origine végétale (agroalimentaire, nutrition et santé).",
+      "points": [
+        "Recueil des besoins des équipes production, supply chain et qualité (AMO) et définition de plus de 20 KPI alignés sur les objectifs industriels",
+        "Extraction et préparation des données de production et de supply chain avec SQL, Dataiku et Power Query : -35 % de temps de préparation",
+        "Modélisation et DAX sous Power BI : plus de 8 rapports déployés auprès de 4 équipes métiers",
+        "Automatisation des reportings (-30 % de temps), recette fonctionnelle et accompagnement des utilisateurs"
+      ]
+    },
+    {
+      "poste": "Apprenti Business Analyst – Power BI & Reporting",
+      "structure": "GEODIS (Upply)",
+      "lieu": "Levallois-Perret",
+      "debut": "sept. 2023",
+      "fin": "sept. 2025",
+      "description": "Leader européen de la logistique : projets de reporting décisionnel et de digitalisation.",
+      "points": [
+        "Cadrage et formalisation des besoins des équipes opérationnelles et du management pour le suivi de la performance",
+        "Conception et industrialisation de dashboards Power BI (Power Query, DAX, Power Automate) : -40 % de temps de production des reportings",
+        "Structuration des flux de données (SQL, Power Query) et règles de data management pour fiabiliser les analyses",
+        "Formation des utilisateurs et recette fonctionnelle des livrables BI"
+      ]
+    },
+    {
+      "poste": "Assistant Data Analyst",
+      "structure": "Coris Bank International",
+      "lieu": "Secteur bancaire",
+      "debut": "mars 2023",
+      "fin": "août 2023",
+      "description": "",
+      "points": [
+        "Consolidation de données financières multi-sources avec Excel et Power Query : -15 % d'écarts de contrôle",
+        "Tableaux de bord de suivi d'activité sous Power BI : -30 % de temps de production des rapports",
+        "Automatisation du traitement des données financières : -40 % de tâches manuelles"
+      ]
+    }
+  ],
+  "formations": [
+    { "diplome": "Master en Infrastructures de Données", "ecole": "DECODE, Paris", "debut": "", "fin": "2026", "description": "" },
+    { "diplome": "Master en Ingénierie de données et IA", "ecole": "Nexa Digital School, Paris", "debut": "2023", "fin": "2025", "description": "" },
+    { "diplome": "Bachelor Réseau & Génie Logiciel", "ecole": "Pigier, Bénin", "debut": "2020", "fin": "2023", "description": "Mention Très Bien" }
+  ],
+  "certifications": [
+    { "nom": "Microsoft Power BI", "organisme": "Microsoft", "date": "", "lien": "" },
+    { "nom": "Dataiku Core Designer", "organisme": "Dataiku", "date": "", "lien": "" },
+    { "nom": "Chef de Projet Data & IA", "organisme": "", "date": "", "lien": "" }
+  ],
+  "langues": [
+    { "langue": "Français", "niveau": "natif" },
+    { "langue": "Anglais", "niveau": "B2 professionnel" },
+    { "langue": "Allemand", "niveau": "B1" }
+  ]
 };
