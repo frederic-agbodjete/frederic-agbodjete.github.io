@@ -1,4 +1,4 @@
-// Contenu du portfolio. Le plus simple pour le modifier : ouvrir admin.html,
+﻿// Contenu du portfolio. Le plus simple pour le modifier : ouvrir admin.html,
 // remplir les formulaires, puis remplacer ce fichier par celui exporté.
 window.PROFIL = {
   "identite": {
@@ -13,7 +13,7 @@ window.PROFIL = {
   },
   "liens": {
     "linkedin": "https://www.linkedin.com/in/fr%C3%A9deric-agbodjete",
-    "github": "",
+    "github": "https://github.com/Fructueu",
     "email": "",
     "telephone": ""
   },
@@ -32,7 +32,7 @@ window.PROFIL = {
       "date": "2026",
       "image": "projets/novarh/img/1_synthese.webp",
       "page": "projets/novarh/",
-      "code": "",
+      "code": "https://github.com/Fructueu/novarh-people-analytics",
       "demo": "",
       "vedette": true,
       "chiffres": [
