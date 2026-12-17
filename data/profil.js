@@ -13,7 +13,7 @@ window.PROFIL = {
   },
   "liens": {
     "linkedin": "https://www.linkedin.com/in/fr%C3%A9deric-agbodjete",
-    "github": "https://github.com/Fructueu",
+    "github": "https://github.com/frederic-agbodjete",
     "email": "",
     "telephone": ""
   },
@@ -32,7 +32,7 @@ window.PROFIL = {
       "date": "2026",
       "image": "projets/novarh/img/1_synthese.webp",
       "page": "projets/novarh/",
-      "code": "https://github.com/Fructueu/novarh-people-analytics",
+      "code": "https://github.com/frederic-agbodjete/novarh-people-analytics",
       "demo": "",
       "vedette": true,
       "chiffres": [
