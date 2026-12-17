@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Espace d'édition du portfolio</title>
+<meta name="claude:search" content="Espace d'édition d'un portfolio personnel : formulaires pour modifier l'identité, les liens, les compétences, les projets, les expériences, les formations, les certifications et les langues, avec aperçu, import et export du fichier de données. Interface sombre à onglets, proche d'un back-office ou d'un CMS léger.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100vh}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px max(3vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg)}
+header.top h1{font-size:22px;margin-right:auto}
+.etat{font-size:14px;color:var(--mut);width:100%}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding:24px max(3vw,16px);max-width:1240px;margin:0 auto}
+.onglets{display:grid;gap:6px;align-content:start;position:sticky;top:120px}
+.onglets button{min-height:46px;text-align:left;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-weight:700;cursor:pointer;display:flex;justify-content:space-between}
+.onglets button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
+.onglets small{color:var(--teal)}
+.aide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--mut);margin-bottom:18px;font-size:15px}
+.champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.champ{display:grid;gap:6px}
+.champ.large{grid-column:1/-1}
+label{font-weight:700;font-size:14px}
+.champ small{color:var(--mut);font-size:13px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#060a14;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+.ck input{width:20px;height:20px;accent-color:var(--teal)}
+.ligne{display:flex;gap:8px}
+.ligne input[type=file]{display:none}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px}
+.item summary{cursor:pointer;padding:14px 18px;font-weight:700;display:flex;gap:10px;align-items:center;min-height:52px}
+.item summary span{margin-right:auto}
+.item .corps{padding:4px 18px 18px;display:grid;gap:16px}
+.outils{display:flex;gap:8px;flex-wrap:wrap}
+.outils button,.mini{min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.outils .suppr{color:var(--rose)}
+.vide{color:var(--mut);padding:18px;border:1px dashed var(--line);border-radius:14px;margin-bottom:14px}
+#export{margin-top:24px}
+#export pre{background:#060a14;border:1px solid var(--line);border-radius:12px;padding:14px;max-height:260px;overflow:auto;font:12.5px/1.5 Consolas,monospace;color:#cbd5e1}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.onglets{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.champs{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Espace d'édition</h1>
+<a class="btn s" href="index.html#apercu" target="_blank" rel="noopener">Aperçu</a>
+<button class="btn s p" type="button" id="exporter">Exporter profil.js</button>
+<button class="btn s" type="button" id="copier">Copier le code</button>
+<label class="btn s" for="importer" style="font-size:14px">Importer</label><input type="file" id="importer" accept=".js,.json" hidden>
+<button class="btn s" type="button" id="reinit">Revenir à la version en ligne</button>
+<p class="etat" id="etat" role="status"></p>
+</header>
+
+<div class="wrap">
+<div class="onglets" id="onglets" role="tablist" aria-label="Rubriques"></div>
+<main id="panneau" role="tabpanel"></main>
+</div>
+
+<script src="data/profil.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CLE = "portfolio-brouillon";
+
+// Types de champ : t = texte, a = paragraphe, v = liste séparée par des virgules,
+// l = une entrée par ligne, c = chiffres « valeur | libellé », k = case à cocher, i = chemin d'image ou de fichier
+const RUBRIQUES = [
+  {k:"identite", n:"Identité", objet:true, aide:"Ce qui apparaît en haut de la page d'accueil et dans « À propos ». Laisse vide ce que tu ne veux pas afficher.",
+   f:[["nom","Nom affiché","t"],["titre","Titre professionnel","t","Ex. : Data Analyst · Power BI"],["accroche","Phrase d'accroche","a",,true],["apropos","À propos","a","Sépare les paragraphes par une ligne vide.",true],["localisation","Localisation","t","Ex. : Lyon, France"],["disponibilite","Disponibilité","t"],["photo","Photo","i","Ex. : img/photo.jpg"],["cv","CV (PDF)","i","Ex. : img/cv.pdf"]]},
+  {k:"liens", n:"Liens et contact", objet:true, aide:"Un lien vide masque le bouton correspondant sur le site.",
+   f:[["linkedin","LinkedIn","t"],["github","GitHub","t"],["email","E-mail","t"],["telephone","Téléphone","t"]]},
+  {k:"projets", n:"Projets", titre:"titre", aide:"Chaque projet devient une carte sur l'accueil et une fiche détaillée. Coche « Projet vedette » pour l'afficher en grand en haut de page.",
+   f:[["titre","Titre","t"],["id","Identifiant court","t","Sans espace, ex. : ventes-2025"],["categorie","Catégorie","t","Sert au filtre, ex. : Power BI, Python, SQL"],["date","Date","t"],["resume","Résumé (carte)","a",,true],["description","Description détaillée (fiche)","a",,true],["points","Points clés","l","Un point par ligne.",true],["chiffres","Chiffres clés","c","Un par ligne : valeur | libellé",true],["tags","Technologies","v","Séparées par des virgules.",true],["image","Image principale","i","Ex. : img/projet.webp"],["galerie","Galerie d'images","l","Un chemin par ligne.",true],["page","Page d'étude de cas","t","Ex. : projets/novarh/"],["demo","Lien de démo","t","Ex. : lien Power BI publié sur le web"],["code","Lien du code","t","Ex. : dépôt GitHub"],["vedette","Projet vedette","k"]],
+   neuf:{id:"",titre:"Nouveau projet",categorie:"",date:"",resume:"",description:"",points:[],chiffres:[],tags:[],image:"",galerie:[],page:"",demo:"",code:"",vedette:false}},
+  {k:"competences", n:"Compétences", titre:"groupe", aide:"Regroupe tes compétences par famille.",
+   f:[["groupe","Famille","t"],["items","Compétences","v","Séparées par des virgules.",true]], neuf:{groupe:"Nouvelle famille",items:[]}},
+  {k:"experiences", n:"Expériences", titre:"poste", aide:"Stages, alternances, emplois, missions. La plus récente en premier.",
+   f:[["poste","Poste","t"],["structure","Entreprise","t"],["lieu","Lieu","t"],["debut","Début","t","Ex. : sept. 2024"],["fin","Fin","t","Vide = aujourd'hui"],["description","Description","a",,true],["points","Réalisations","l","Une par ligne.",true]],
+   neuf:{poste:"Nouveau poste",structure:"",lieu:"",debut:"",fin:"",description:"",points:[]}},
+  {k:"formations", n:"Formations", titre:"diplome", aide:"Diplômes et formations, la plus récente en premier.",
+   f:[["diplome","Diplôme","t"],["ecole","École","t"],["debut","Début","t"],["fin","Fin","t"],["description","Description","a",,true]],
+   neuf:{diplome:"Nouvelle formation",ecole:"",debut:"",fin:"",description:""}},
+  {k:"certifications", n:"Certifications", titre:"nom", aide:"Ex. : Microsoft PL-300, Google Data Analytics.",
+   f:[["nom","Certification","t"],["organisme","Organisme","t"],["date","Date","t"],["lien","Lien de vérification","t"]], neuf:{nom:"Nouvelle certification",organisme:"",date:"",lien:""}},
+  {k:"langues", n:"Langues", titre:"langue", aide:"",
+   f:[["langue","Langue","t"],["niveau","Niveau","t","Ex. : courant, B2"]], neuf:{langue:"Nouvelle langue",niveau:""}}
+];
+
+const copie = o => JSON.parse(JSON.stringify(o));
+let D;
+try { D = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+const depuisBrouillon = !!D;
+D = D || copie(window.PROFIL || {});
+for (const r of RUBRIQUES) if (!D[r.k]) D[r.k] = r.objet ? {} : [];
+let actif = RUBRIQUES[0].k;
+
+function etat(t) { $("etat").textContent = t; }
+function sauver() {
+  try { localStorage.setItem(CLE, JSON.stringify(D)); etat("Brouillon enregistré dans ce navigateur. Exporte profil.js pour le mettre en ligne."); }
+  catch (e) { etat("Ce navigateur n'enregistre pas le brouillon : pense à exporter avant de fermer."); }
+}
+etat(depuisBrouillon ? "Brouillon repris là où tu l'avais laissé." : "Contenu chargé depuis data/profil.js.");
+
+const versTexte = (v, t) => t === "v" ? (v || []).join(", ") : t === "l" ? (v || []).join("\n") : t === "c" ? (v || []).map(c => `${c.v} | ${c.l}`).join("\n") : (v ?? "");
+const depuisTexte = (s, t) => t === "v" ? s.split(",").map(x => x.trim()).filter(Boolean)
+  : t === "l" ? s.split("\n").map(x => x.trim()).filter(Boolean)
+  : t === "c" ? s.split("\n").map(x => x.split("|")).filter(x => x[0].trim()).map(([v, l]) => ({v: v.trim(), l: (l || "").trim()})) : s;
+
+function champs(obj, r, prefixe) {
+  return `<div class="champs">${r.f.map(([cle, lib, t, aide, large]) => {
+    const id = `${prefixe}-${cle}`, val = esc(versTexte(obj[cle], t));
+    const attr = `id="${id}" data-cle="${cle}" data-t="${t}"`;
+    if (t === "k") return `<div class="champ"><label class="ck"><input type="checkbox" ${attr} ${obj[cle] ? "checked" : ""}> ${esc(lib)}</label></div>`;
+    const ctrl = t === "a" || t === "l" || t === "c" ? `<textarea ${attr}>${val}</textarea>`
+      : t === "i" ? `<div class="ligne"><input type="text" ${attr} value="${val}"><label class="mini" for="${id}-f" style="display:grid;place-items:center">Choisir…</label><input type="file" id="${id}-f" data-pour="${id}"></div>`
+      : `<input type="text" ${attr} value="${val}">`;
+    return `<div class="champ ${large || t === "a" ? "large" : ""}"><label for="${id}">${esc(lib)}</label>${ctrl}${aide ? `<small>${esc(aide)}</small>` : ""}</div>`;
+  }).join("")}</div>`;
+}
+
+function rendre() {
+  $("onglets").innerHTML = RUBRIQUES.map(r => `<button type="button" role="tab" id="tab-${r.k}" data-k="${r.k}" aria-selected="${r.k === actif}">${esc(r.n)}${r.objet ? "" : `<small>${D[r.k].length}</small>`}</button>`).join("");
+  const r = RUBRIQUES.find(x => x.k === actif);
+  let h = `<h2>${esc(r.n)}</h2>${r.aide ? `<p class="aide">${esc(r.aide)}</p>` : ""}`;
+  if (r.objet) h += champs(D[r.k], r, r.k);
+  else {
+    const L = D[r.k];
+    h += L.length ? "" : `<p class="vide">Aucun élément pour l'instant. Cette rubrique est masquée sur le site tant qu'elle est vide.</p>`;
+    h += L.map((o, i) => `<details class="item" data-i="${i}" ${L.length === 1 || o._ouvert ? "open" : ""}>
+      <summary><span>${esc(o[r.titre] || "Sans titre")}</span></summary>
+      <div class="corps">${champs(o, r, `${r.k}-${i}`)}
+      <div class="outils"><button type="button" data-a="haut" ${i ? "" : "disabled"}>Monter</button><button type="button" data-a="bas" ${i < L.length - 1 ? "" : "disabled"}>Descendre</button><button type="button" data-a="dup">Dupliquer</button><button type="button" class="suppr" data-a="suppr">Supprimer</button></div></div></details>`).join("");
+    h += `<button class="btn p" type="button" id="ajouter">Ajouter : ${esc(r.n.toLowerCase())}</button>`;
+  }
+  h += `<div id="export" hidden><h3>Code de profil.js</h3><p class="mut" style="margin:6px 0 10px">Remplace le contenu de data/profil.js par ce code, puis mets le site à jour.</p><pre id="code"></pre></div>`;
+  $("panneau").innerHTML = h;
+}
+rendre();
+
+function cible(el) {
+  const r = RUBRIQUES.find(x => x.k === actif);
+  if (r.objet) return D[r.k];
+  const it = el.closest(".item"); return it ? D[r.k][+it.dataset.i] : null;
+}
+$("panneau").addEventListener("input", e => {
+  const el = e.target; if (!el.dataset.cle) return;
+  const o = cible(el); if (!o) return;
+  o[el.dataset.cle] = el.type === "checkbox" ? el.checked : depuisTexte(el.value, el.dataset.t);
+  if (el.dataset.cle === "vedette" && el.checked) for (const p of D.projets) if (p !== o) p.vedette = false;
+  const r = RUBRIQUES.find(x => x.k === actif);
+  if (!r.objet && el.dataset.cle === r.titre) el.closest(".item").querySelector("summary span").textContent = el.value || "Sans titre";
+  sauver();
+});
+$("panneau").addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.pour && el.files[0]) {
+    const champ = $(el.dataset.pour); champ.value = "img/" + el.files[0].name;
+    champ.dispatchEvent(new Event("input", {bubbles: true}));
+    etat(`Pense à copier « ${el.files[0].name} » dans le dossier img du site.`);
+  }
+  if (el.dataset.cle === "vedette") rendre();
+});
+$("panneau").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const L = D[actif];
+  if (b.id === "ajouter") {
+    const r = RUBRIQUES.find(x => x.k === actif); const n = copie(r.neuf);
+    if (actif === "projets") n.id = "projet-" + (L.length + 1);
+    for (const o of L) delete o._ouvert; n._ouvert = true; L.push(n); sauver(); rendre();
+    const last = $("panneau").querySelector(".item:last-of-type input"); if (last) last.focus();
+    return;
+  }
+  const it = b.closest(".item"); if (!it) return; const i = +it.dataset.i;
+  for (const o of L) delete o._ouvert;
+  if (b.dataset.a === "haut") { [L[i - 1], L[i]] = [L[i], L[i - 1]]; L[i - 1]._ouvert = true; }
+  if (b.dataset.a === "bas") { [L[i + 1], L[i]] = [L[i], L[i + 1]]; L[i + 1]._ouvert = true; }
+  if (b.dataset.a === "dup") { const c = copie(L[i]); if (c.id) c.id += "-copie"; c._ouvert = true; L.splice(i + 1, 0, c); }
+  if (b.dataset.a === "suppr") {
+    if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Confirmer la suppression"; return; }
+    L.splice(i, 1);
+  }
+  sauver(); rendre();
+});
+$("onglets").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { actif = b.dataset.k; rendre(); } });
+
+function code() {
+  const propre = JSON.parse(JSON.stringify(D, (k, v) => k === "_ouvert" ? undefined : v));
+  return "// Contenu du portfolio. Le plus simple pour le modifier : ouvrir admin.html,\n// remplir les formulaires, puis remplacer ce fichier par celui exporté.\nwindow.PROFIL = " + JSON.stringify(propre, null, 2) + ";\n";
+}
+function montrer() { $("export").hidden = false; $("code").textContent = code(); }
+$("exporter").addEventListener("click", () => {
+  montrer();
+  try {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([code()], {type: "text/javascript"}));
+    a.download = "profil.js"; document.body.appendChild(a); a.click(); a.remove();
+    etat("profil.js téléchargé : remplace data/profil.js par ce fichier. Le code est aussi affiché en bas de page.");
+  } catch (e) { etat("Téléchargement impossible ici : copie le code affiché en bas de page."); }
+});
+$("copier").addEventListener("click", () => {
+  montrer();
+  navigator.clipboard.writeText(code()).then(() => etat("Code copié : colle-le dans data/profil.js."), () => etat("Copie impossible : sélectionne le code en bas de page."));
+});
+$("importer").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const t = await f.text(); const o = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+    D = o; for (const r of RUBRIQUES) if (!D[r.k]) D[r.k] = r.objet ? {} : [];
+    sauver(); rendre(); etat(`« ${f.name} » importé.`);
+  } catch (err) { etat("Ce fichier n'a pas pu être lu : choisis un profil.js exporté depuis cet espace."); }
+  e.target.value = "";
+});
+$("reinit").addEventListener("click", e => {
+  const b = e.currentTarget;
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Confirmer : effacer le brouillon"; setTimeout(() => { b.dataset.ok = ""; b.textContent = "Revenir à la version en ligne"; }, 5000); return; }
+  try { localStorage.removeItem(CLE); } catch (err) {}
+  D = copie(window.PROFIL || {}); for (const r of RUBRIQUES) if (!D[r.k]) D[r.k] = r.objet ? {} : [];
+  b.dataset.ok = ""; b.textContent = "Revenir à la version en ligne"; rendre(); etat("Brouillon effacé : contenu de data/profil.js rechargé.");
+});
+}
+</script>
+</body>
+</html>

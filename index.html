@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Data Analyst</title>
+<meta name="claude:search" content="Portfolio personnel de Data Analyst : présentation, projets filtrables avec fiches détaillées, compétences, parcours, certifications et contact. Le contenu vient d'un fichier de données que l'on modifie depuis un espace d'édition. Page sombre turquoise, proche d'un CV en ligne ou d'un site vitrine de freelance.">
+<meta name="description" content="Portfolio Data Analyst · Power BI : projets, compétences, parcours et contact.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.who{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.avatar{width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover;background:var(--teal);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:26px}
+.role{color:var(--teal);font-weight:700}
+.dispo{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--mut)}
+.dispo::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.lead{font-size:19px;color:var(--mut);margin:18px 0 26px;max-width:32em}
+.vedette figcaption{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;flex-wrap:wrap}
+.vedette{box-shadow:0 30px 80px -30px #2dd4bf55,0 0 0 8px var(--card);border-radius:16px}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.filtres button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-weight:700;cursor:pointer}
+.filtres button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.carte{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.alt .carte{background:var(--bg)}
+.carte img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.carte .ph{aspect-ratio:16/9;display:grid;place-items:center;background:var(--line);color:var(--teal);font-size:40px;font-weight:800}
+.carte>div{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.carte .cat{color:var(--teal);font-weight:700;font-size:14px}
+.carte .ctas{margin-top:auto}
+.nums{display:flex;gap:18px;flex-wrap:wrap}
+.nums strong{display:block;font-size:22px;color:var(--teal);line-height:1.1}
+.nums span{font-size:13px;color:var(--mut)}
+.apropos{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px}
+.apropos .txt p+p{margin-top:14px}
+.apropos .txt{font-size:18px}
+.infos{display:grid;gap:14px;align-content:start}
+.infos div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.infos span{display:block;color:var(--mut);font-size:14px}
+.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:24px}
+.comp>div{border-top:3px solid var(--teal);background:var(--card);border-radius:0 0 16px 16px;padding:20px}
+.comp h3{margin-bottom:14px}
+.parcours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;margin-top:24px}
+.tl{list-style:none;margin:16px 0 0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 24px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.tl .date{color:var(--teal);font-weight:700;font-size:14px}
+.tl .org{color:var(--mut);font-weight:600}
+.tl p,.tl ul{margin-top:6px}
+.tl ul{padding-left:18px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:24px}
+.certs div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.cta{background:var(--teal);color:var(--bg)}
+.cta .btn{border-color:var(--bg);color:var(--bg)}
+.cta .btn.p{background:var(--bg);color:var(--teal)}
+.cta p{font-size:18px;margin:10px 0 24px;max-width:38em}
+.cta .coord{font-size:16px;margin:16px 0 0}
+footer{padding:22px max(5vw,16px);color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--mut)}
+dialog{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#020617cc}
+dialog .corps{padding:clamp(18px,3vw,32px);display:grid;gap:16px}
+dialog .fermer{position:sticky;top:0;float:right;margin:12px;min-height:44px;min-width:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+dialog ul{margin:0;padding-left:20px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.gal img{border-radius:10px;border:1px solid var(--line)}
+.bandeau{background:var(--amber);color:var(--bg);text-align:center;padding:8px 16px;font-weight:700}
+@media(max-width:860px){.hero,.apropos{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="bandeau" id="bandeau" hidden>Aperçu du brouillon de l'espace d'édition. Ce contenu n'est visible que dans ce navigateur.</div>
+<nav><div class="in"><b><a href="#haut" id="navnom"></a></b>
+<div class="scroll"><a href="#projets">Projets</a><a href="#apropos" data-s="apropos">À propos</a><a href="#competences" data-s="competences">Compétences</a><a href="#parcours" data-s="parcours">Parcours</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band" id="haut"><div class="in hero">
+<div>
+<div class="who"><span id="avatar"></span><div><p class="role" id="titre"></p><p class="dispo" id="dispo"></p></div></div>
+<h1 id="nom"></h1>
+<p class="lead" id="accroche"></p>
+<div class="ctas"><a class="btn p" href="#projets">Voir mes projets</a><a class="btn" id="cv" target="_blank" rel="noopener">Télécharger mon CV</a><a class="btn" id="hero-li" target="_blank" rel="noopener">LinkedIn</a></div>
+</div>
+<figure class="vedette shot" id="vedette" style="margin:0"></figure>
+</div></header>
+
+<section class="band alt" id="projets"><div class="in">
+<h2>Projets et réalisations</h2>
+<p class="mut" id="nbprojets"></p>
+<div class="filtres" id="filtres" aria-label="Filtrer par catégorie"></div>
+<div class="grille" id="grille"></div>
+</div></section>
+
+<section class="band" id="apropos"><div class="in apropos">
+<div><h2>À propos</h2><div class="txt" id="aproposTxt"></div></div>
+<div class="infos" id="infos"></div>
+</div></section>
+
+<section class="band alt" id="competences"><div class="in"><h2>Compétences</h2><div class="comp" id="comp"></div></div></section>
+
+<section class="band" id="parcours"><div class="in"><h2>Parcours</h2>
+<div class="parcours">
+<div id="bxp"><h3>Expériences</h3><ul class="tl" id="xp"></ul></div>
+<div id="bfo"><h3>Formations</h3><ul class="tl" id="fo"></ul></div>
+</div>
+<div id="bce"><h3 style="margin-top:20px">Certifications</h3><div class="certs" id="ce"></div></div>
+</div></section>
+
+<section class="band cta" id="contact"><div class="in">
+<h2>Travaillons ensemble</h2>
+<p id="ctatxt"></p>
+<div class="ctas" id="contacts"></div>
+<p class="coord" id="coord"></p>
+</div></section>
+
+<footer><span id="copy"></span><a href="admin.html">Espace d'édition</a></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitre"><button class="fermer" type="button" id="fermer" aria-label="Fermer">×</button><div class="corps" id="dlgCorps"></div></dialog>
+
+<script src="data/profil.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url = u => /^(https?:|mailto:|tel:)/i.test(u) || !/^[a-z]+:/i.test(u) ? esc(u) : "#";
+
+let P = window.PROFIL || {};
+if (location.hash === "#apercu") {
+  try { const b = localStorage.getItem("portfolio-brouillon"); if (b) { P = JSON.parse(b); $("bandeau").hidden = false; } } catch (e) {}
+}
+const I = P.identite || {}, L = P.liens || {};
+const projets = P.projets || [];
+
+document.title = (I.nom ? I.nom + " · " : "") + (I.titre || "Portfolio");
+$("navnom").textContent = I.nom || "Portfolio";
+$("nom").textContent = I.nom || "";
+$("titre").textContent = I.titre || "";
+$("dispo").textContent = I.disponibilite || ""; $("dispo").hidden = !I.disponibilite;
+$("accroche").textContent = I.accroche || "";
+const init = (I.nom || "?").split(/\s+/).map(m => m[0]).slice(0, 2).join("").toUpperCase();
+$("avatar").outerHTML = I.photo ? `<img class="avatar" src="${url(I.photo)}" alt="Photo de ${esc(I.nom)}">` : `<span class="avatar" aria-hidden="true">${esc(init)}</span>`;
+if (I.cv) $("cv").href = I.cv; else $("cv").hidden = true;
+if (L.linkedin) $("hero-li").href = L.linkedin; else $("hero-li").hidden = true;
+
+// Projet vedette
+const v = projets.find(p => p.vedette) || projets[0];
+if (v && v.image) {
+  $("vedette").innerHTML = `<img src="${url(v.image)}" alt="Aperçu du projet ${esc(v.titre)}"><figcaption><span>${esc(v.titre)}</span><button class="btn s" type="button" data-id="${esc(v.id)}">Découvrir</button></figcaption>`;
+} else $("vedette").hidden = true;
+
+// Projets
+const cats = [...new Set(projets.map(p => p.categorie).filter(Boolean))];
+$("nbprojets").textContent = projets.length ? `${projets.length} projet${projets.length > 1 ? "s" : ""}. Cliquez sur un projet pour le détail.` : "Les projets arrivent bientôt.";
+$("filtres").innerHTML = cats.length > 1 ? ["Tous", ...cats].map((c, i) => `<button type="button" aria-pressed="${i === 0}" data-c="${esc(c)}">${esc(c)}</button>`).join("") : "";
+function grille(cat) {
+  $("grille").innerHTML = projets.filter(p => cat === "Tous" || p.categorie === cat).map(p => `
+    <article class="carte">
+      ${p.image ? `<img src="${url(p.image)}" alt="" loading="lazy">` : `<div class="ph" aria-hidden="true">${esc((p.titre || "?")[0])}</div>`}
+      <div>
+        <span class="cat">${esc([p.categorie, p.date].filter(Boolean).join(" · "))}</span>
+        <h3>${esc(p.titre)}</h3>
+        <p class="mut">${esc(p.resume)}</p>
+        ${(p.chiffres || []).length ? `<div class="nums">${p.chiffres.map(c => `<div><strong>${esc(c.v)}</strong><span>${esc(c.l)}</span></div>`).join("")}</div>` : ""}
+        <div class="chips">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+        <div class="ctas"><button class="btn s p" type="button" data-id="${esc(p.id)}">Voir le détail</button>${p.page ? `<a class="btn s" href="${url(p.page)}">Étude de cas</a>` : ""}</div>
+      </div>
+    </article>`).join("");
+}
+grille("Tous");
+$("filtres").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  for (const x of $("filtres").children) x.setAttribute("aria-pressed", x === b);
+  grille(b.dataset.c);
+});
+
+function ouvrir(id) {
+  const p = projets.find(x => String(x.id) === String(id)); if (!p) return;
+  const liens = [[p.page, "Étude de cas complète", true], [p.demo, "Démo en ligne"], [p.code, "Code source"]].filter(l => l[0]);
+  $("dlgCorps").innerHTML = `
+    <span class="cat" style="color:var(--teal);font-weight:700">${esc([p.categorie, p.date].filter(Boolean).join(" · "))}</span>
+    <h2 id="dlgTitre">${esc(p.titre)}</h2>
+    ${p.image ? `<img class="shot" src="${url(p.image)}" alt="Aperçu du projet ${esc(p.titre)}">` : ""}
+    <p>${esc(p.description || p.resume)}</p>
+    ${(p.points || []).length ? `<ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${(p.galerie || []).length ? `<div class="gal">${p.galerie.map(g => `<img src="${url(g)}" alt="" loading="lazy">`).join("")}</div>` : ""}
+    <div class="chips">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+    ${liens.length ? `<div class="ctas">${liens.map(([h, t, prim]) => `<a class="btn ${prim ? "p" : ""}" href="${url(h)}" ${/^https?:/.test(h) ? 'target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join("")}</div>` : ""}`;
+  $("dlg").showModal();
+}
+document.addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) ouvrir(b.dataset.id); });
+$("fermer").addEventListener("click", () => $("dlg").close());
+$("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
+
+// À propos
+const paras = (I.apropos || "").split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+$("aproposTxt").innerHTML = paras.map(s => `<p>${esc(s)}</p>`).join("");
+const infos = [["Localisation", I.localisation], ["Disponibilité", I.disponibilite],
+  ["Langues", (P.langues || []).map(l => l.niveau ? `${l.langue} (${l.niveau})` : l.langue).join(", ")]].filter(x => x[1]);
+$("infos").innerHTML = infos.map(([k, val]) => `<div><span>${esc(k)}</span>${esc(val)}</div>`).join("");
+if (!paras.length && !infos.length) $("apropos").hidden = true;
+
+// Compétences
+const comp = (P.competences || []).filter(g => (g.items || []).length);
+$("comp").innerHTML = comp.map(g => `<div><h3>${esc(g.groupe)}</h3><div class="chips">${g.items.map(i => `<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
+if (!comp.length) $("competences").hidden = true;
+
+// Parcours
+const periode = x => [x.debut, x.fin || (x.debut ? "aujourd'hui" : "")].filter(Boolean).join(" – ");
+const xp = P.experiences || [], fo = P.formations || [], ce = P.certifications || [];
+$("xp").innerHTML = xp.map(x => `<li><span class="date">${esc(periode(x))}</span><h3>${esc(x.poste)}</h3><span class="org">${esc([x.structure, x.lieu].filter(Boolean).join(" · "))}</span>${x.description ? `<p>${esc(x.description)}</p>` : ""}${(x.points || []).length ? `<ul>${x.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</li>`).join("");
+$("fo").innerHTML = fo.map(x => `<li><span class="date">${esc(periode(x))}</span><h3>${esc(x.diplome)}</h3><span class="org">${esc(x.ecole)}</span>${x.description ? `<p>${esc(x.description)}</p>` : ""}</li>`).join("");
+$("ce").innerHTML = ce.map(c => `<div><h3 style="font-size:17px">${c.lien ? `<a href="${url(c.lien)}" target="_blank" rel="noopener">${esc(c.nom)}</a>` : esc(c.nom)}</h3><span class="mut">${esc([c.organisme, c.date].filter(Boolean).join(" · "))}</span></div>`).join("");
+$("bxp").hidden = !xp.length; $("bfo").hidden = !fo.length; $("bce").hidden = !ce.length;
+if (!xp.length && !fo.length && !ce.length) $("parcours").hidden = true;
+for (const a of document.querySelectorAll("nav a[data-s]")) a.hidden = $(a.dataset.s).hidden;
+
+// Contact
+$("ctatxt").textContent = I.disponibilite ? I.disponibilite + ". Parlons de votre besoin en données." : "Parlons de votre besoin en données.";
+$("contacts").innerHTML = [[L.linkedin, "LinkedIn", true], [L.email && "mailto:" + L.email, "E-mail"], [L.github, "GitHub"], [I.cv, "CV"]]
+  .filter(x => x[0]).map(([h, t, prim]) => `<a class="btn ${prim ? "p" : ""}" href="${url(h)}" ${/^https?:/.test(h) ? 'target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join("");
+$("coord").textContent = [L.email, L.telephone].filter(Boolean).join(" · ");
+$("copy").textContent = `© ${new Date().getFullYear()} ${I.nom || ""}`;
+}
+</script>
+</body>
+</html>
