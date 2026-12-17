@@ -6,7 +6,9 @@ window.PROFIL = {
     "titre": "Data Analyst · Consultant Data",
     "accroche": "Data Analyst certifié Power BI, 4 ans d'expérience : de l'extraction des données jusqu'aux tableaux de bord qui aident les équipes métiers à décider.",
     "apropos": "Je maîtrise l'ensemble du cycle de vie de la donnée : extraction et transformation (SQL, Python, Dataiku, Power Query, Azure Data Factory), modélisation, visualisation avec Power BI et automatisation (Power Automate, Microsoft Fabric, Databricks).\n\nJ'accompagne les équipes métiers dans l'identification de leurs besoins (AMO) et la mise en place de solutions décisionnelles adaptées, de la définition des KPI à la recette fonctionnelle et à la formation des utilisateurs.\n\nJ'ai travaillé dans l'industrie agroalimentaire (Roquette Frères), la logistique (GEODIS) et la banque (Coris Bank International).",
-    "localisation": "Île-de-France · mobile partout en France",
+    "localisation": "Île-de-France (Yvelines)",
+    "mobilite": "Disponible partout en France",
+    "permis": "Permis B",
     "disponibilite": "Ouvert à un CDI ou à un CDD aboutissant à un CDI",
     "photo": "img/photo.webp",
     "cv": ""
@@ -14,8 +16,8 @@ window.PROFIL = {
   "liens": {
     "linkedin": "https://www.linkedin.com/in/fr%C3%A9deric-agbodjete",
     "github": "https://github.com/frederic-agbodjete",
-    "email": "",
-    "telephone": ""
+    "email": "netogbe2@gmail.com",
+    "telephone": "06 95 26 12 25"
   },
   "competences": [
     { "groupe": "Business Intelligence", "items": ["Power BI (Power Query, DAX, Service)", "Modélisation de données", "Excel avancé (VBA, TCD, Power Query)", "Data storytelling"] },

@@ -194,7 +194,7 @@ $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").cl
 // À propos
 const paras = (I.apropos || "").split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
 $("aproposTxt").innerHTML = paras.map(s => `<p>${esc(s)}</p>`).join("");
-const infos = [["Localisation", I.localisation], ["Disponibilité", I.disponibilite],
+const infos = [["Localisation", I.localisation], ["Mobilité", I.mobilite], ["Permis", I.permis], ["Disponibilité", I.disponibilite],
   ["Langues", (P.langues || []).map(l => l.niveau ? `${l.langue} (${l.niveau})` : l.langue).join(", ")]].filter(x => x[1]);
 $("infos").innerHTML = infos.map(([k, val]) => `<div><span>${esc(k)}</span>${esc(val)}</div>`).join("");
 if (!paras.length && !infos.length) $("apropos").hidden = true;
@@ -216,7 +216,7 @@ for (const a of document.querySelectorAll("nav a[data-s]")) a.hidden = $(a.datas
 
 // Contact
 $("ctatxt").textContent = I.disponibilite ? I.disponibilite + ". Parlons de votre besoin en données." : "Parlons de votre besoin en données.";
-$("contacts").innerHTML = [[L.linkedin, "LinkedIn", true], [L.email && "mailto:" + L.email, "E-mail"], [L.github, "GitHub"], [I.cv, "CV"]]
+$("contacts").innerHTML = [[L.linkedin, "LinkedIn", true], [L.email && "mailto:" + L.email, "E-mail"], [L.telephone && "tel:" + L.telephone.replace(/[^+\d]/g, ""), "Appeler"], [L.github, "GitHub"], [I.cv, "CV"]]
   .filter(x => x[0]).map(([h, t, prim]) => `<a class="btn ${prim ? "p" : ""}" href="${url(h)}" ${/^https?:/.test(h) ? 'target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join("");
 $("coord").textContent = [L.email, L.telephone].filter(Boolean).join(" · ");
 $("copy").textContent = `© ${new Date().getFullYear()} ${I.nom || ""}`;
