@@ -56,6 +56,27 @@ window.PROFIL = {
       ]
     },
     {
+      "id": "energie-fabric",
+      "titre": "Pilotage électrique régional — Microsoft Fabric",
+      "resume": "Pipeline Fabric de bout en bout sur les données réelles RTE éCO2mix : Lakehouse médaillon en PySpark, contrôles qualité, modèle Direct Lake et rapport Power BI, rafraîchis chaque jour.",
+      "categorie": "Cloud & ETL",
+      "tags": ["Microsoft Fabric", "PySpark", "Delta Lake", "Direct Lake", "DAX", "Power BI", "API REST"],
+      "date": "2026",
+      "image": "", "page": "", "code": "https://github.com/frederic-agbodjete/energie-fabric", "demo": "", "vedette": false,
+      "chiffres": [
+        { "v": "2,9 M", "l": "lignes ingérées" },
+        { "v": "12", "l": "régions depuis 2013" },
+        { "v": "1×/jour", "l": "pipeline planifié" }
+      ],
+      "description": "Qui produit l'électricité qu'il consomme ? À partir de l'API publique de RTE, le pipeline ingère, nettoie et modélise 14 ans de données au pas de 30 minutes, puis les expose dans un rapport Power BI en Direct Lake.",
+      "points": [
+        "Architecture médaillon : bronze brut, silver avec MERGE Delta, gold en schéma en étoile",
+        "Le Centre-Val de Loire produit 4 fois sa consommation, l'Île-de-France 5 % seulement",
+        "Une page Qualité signale un trou de 2 mois dans les données publiées, au lieu de le masquer"
+      ],
+      "galerie": []
+    },
+    {
       "id": "supply-chain-geodis",
       "titre": "Dashboards Supply Chain Power BI",
       "resume": "Trois tableaux de bord en temps réel pour suivre les ventes, le transport et les KPI logistiques.",
