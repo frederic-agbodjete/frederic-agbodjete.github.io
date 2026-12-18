@@ -62,7 +62,7 @@ window.PROFIL = {
       "categorie": "Cloud & ETL",
       "tags": ["Microsoft Fabric", "PySpark", "Delta Lake", "Direct Lake", "DAX", "Power BI", "API REST"],
       "date": "2026",
-      "image": "", "page": "", "code": "https://github.com/frederic-agbodjete/energie-fabric", "demo": "", "vedette": false,
+      "image": "projets/energie-fabric/img/1_synthese.webp", "page": "", "code": "https://github.com/frederic-agbodjete/energie-fabric", "demo": "", "vedette": false,
       "chiffres": [
         { "v": "2,9 M", "l": "lignes ingérées" },
         { "v": "12", "l": "régions depuis 2013" },
@@ -74,7 +74,12 @@ window.PROFIL = {
         "Le Centre-Val de Loire produit 4 fois sa consommation, l'Île-de-France 5 % seulement",
         "Une page Qualité signale un trou de 2 mois dans les données publiées, au lieu de le masquer"
       ],
-      "galerie": []
+      "galerie": [
+        "projets/energie-fabric/img/2_regions.webp",
+        "projets/energie-fabric/img/3_mix.webp",
+        "projets/energie-fabric/img/4_qualite.webp",
+        "projets/energie-fabric/img/5_lakehouse.webp"
+      ]
     },
     {
       "id": "supply-chain-geodis",
